@@ -1,18 +1,24 @@
 import numpy as np
 
 from layer import Layer
+from losses import LOSS_FUNCTIONS
 
 
 class MLP:
-    """
-    MLP Neural network
+    """MLP Neural network
 
     Handles the creation of the MLP instance, and allows the addition of new
     layers to the instance.
     
     """
-    def __init__(self):
+
+    def __init__(self, loss="mse"):
+        if loss not in LOSS_FUNCTIONS:
+            raise ValueError(f"The chosen loss function must be one of these: {list(LOSS_FUNCTIONS)}")
+        
         self.layers = []
+        self.loss_name = loss
+        self.loss_function = LOSS_FUNCTIONS[loss]
 
     def add_layer(self, n_inputs, n_neurons, weight_initialization, activation_function):
         if len(self.layers) > 0 and n_inputs != self.layers[-1].n_neurons:
@@ -26,12 +32,25 @@ class MLP:
 
         self.layers.append(new_layer)
 
-    def backpropagation(self):
-        pass
+    def backpropagation(self, y_true, y_pred, learning_rate):
+        """Parameters:
+            y_true: Matrix (number of samples, number of neurons in the last layer) with the true prediction for the entries
+            y_pred: Matrix (number of samples, number of neurons in the last layer) with the predicted result of the forward iteration
+        Returns:
+            float: loss in this step
+        """
+
+        loss = self.loss_function(y_true, y_pred)
+        grad = self.loss_derivative(y_true, y_pred) #dL/da from the last layer, divided by sample_size(N)
+
+        for layer in reversed(self.layers):
+            grad = layer.backward(grad, learning_rate)
+
+        return loss
+            
 
     def feedforward(self, first_input):
-        """
-        Executes feedforward of the data
+        """Executes feedforward of the data
 
         Parameters:
             first_input(np.ndarray): Matrix with the first input
@@ -48,6 +67,10 @@ class MLP:
             activation = layer.forward(activation)
 
         return activation
+
+    #TBD: Função de fit (treinamento) da rede MLP
+    def fit(self, X, y, epochs, learning_rate):
+        pass
 
 
 

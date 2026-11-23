@@ -62,7 +62,7 @@ def categorical_cross_entropy(y_true, y_predicted):
     y_true, y_predicted = _as_matching_arrays(y_true, y_predicted)
     y_predicted = np.clip(y_predicted, _PROBABILITY_EPSILON, 1.0)
 
-    return -np.mean(np.sum(y_true * np.log(y_predicted)))
+    return -np.mean(np.sum(y_true * np.log(y_predicted), axis=1))
 
 
 def categorical_cross_entropy_derivative(y_true, y_predicted):
