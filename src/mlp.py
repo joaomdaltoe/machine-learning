@@ -12,13 +12,19 @@ class MLP:
     
     """
 
-    def __init__(self, loss="mse"):
+    def __init__(self, loss="mse", task="regression", epochs=100, learning_rate=0.01):
         if loss not in LOSS_FUNCTIONS:
             raise ValueError(f"The chosen loss function must be one of these: {list(LOSS_FUNCTIONS)}")
         
         self.layers = []
-        self.loss_name = loss
-        self.loss_function = LOSS_FUNCTIONS[loss]
+        self.loss_function, self.loss_derivative = LOSS_FUNCTIONS[loss]
+
+        if task not in ["regression", "binary", "multiclass"]:
+            raise ValueError("Tarefa da rede neural deve ser uma dessas: 'regression', 'binary', ou 'multiclass'")
+
+        self.task = task
+        self.epochs = epochs
+        self.learning_rate = learning_rate
 
     def add_layer(self, n_inputs, n_neurons, weight_initialization, activation_function):
         if len(self.layers) > 0 and n_inputs != self.layers[-1].n_neurons:
@@ -32,7 +38,7 @@ class MLP:
 
         self.layers.append(new_layer)
 
-    def backpropagation(self, y_true, y_pred, learning_rate):
+    def backpropagation(self, y_true, y_pred):
         """Parameters:
             y_true: Matrix (number of samples, number of neurons in the last layer) with the true prediction for the entries
             y_pred: Matrix (number of samples, number of neurons in the last layer) with the predicted result of the forward iteration
@@ -44,7 +50,7 @@ class MLP:
         grad = self.loss_derivative(y_true, y_pred) #dL/da from the last layer, divided by sample_size(N)
 
         for layer in reversed(self.layers):
-            grad = layer.backward(grad, learning_rate)
+            grad = layer.backward(grad, self.learning_rate)
 
         return loss
             
@@ -68,10 +74,51 @@ class MLP:
 
         return activation
 
-    #TBD: Função de fit (treinamento) da rede MLP
-    def fit(self, X, y, epochs, learning_rate):
-        pass
+    def fit(self, X, y):
+        """Train the MLP using the full training dataset in each epoch.
 
+        Parameters:
+            X (np.ndarray): Input matrix of shape (n_samples, n_inputs).
+            y (np.ndarray): Target matrix of shape (n_samples, n_outputs).
+            epochs (int): Number of training epochs.
+            learning_rate (float): Step size used to update weights and biases.
 
+        Returns:
+            MLP (object): MLP trained model
+        """
 
-    
+        X = np.asarray(X)
+
+        if X.ndim != 2:
+            raise ValueError(f"Espera-se a matriz de entrada em 2D: (num_amostras, num_entradas)")
+
+        loss_curve = []
+        
+        for _ in range(self.epochs):
+            outputs = self.feedforward(first_input=X)
+            loss = self.backpropagation(y_true=y, y_pred=outputs)
+            loss_curve.append(loss)
+
+        return loss_curve
+
+    def predict(self, X):
+        """Predict one class label per sample. Assumes one sigmoid neuron on exit layer
+
+        Parameters:
+            X (np.ndarray): Input matrix of shape (n_samples, n_inputs).
+
+        Returns:
+            np.ndarray: Integer class labels of shape (n_samples,).
+
+        """
+
+        outputs = self.feedforward(first_input=X)
+
+        if self.task == "regression":
+            return outputs
+
+        if self.task == "binary":
+            return(outputs[:, 0] >= 0.5).astype(int)
+
+        if self.task == "multiclass":
+            return np.argmax(outputs, axis=1)
