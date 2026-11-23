@@ -70,7 +70,7 @@ def softmax(z):
     z = np.asarray(z, dtype=float)
     exp_z = np.exp(z)
 
-    return exp_z / np.sum(exp_z)
+    return exp_z / np.sum(exp_z, axis=-1, keepdims=True)
 
 
 def softmax_derivative(z):
