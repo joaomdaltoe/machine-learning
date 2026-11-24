@@ -4,11 +4,11 @@ from weight_initialization import INITIALIZATIONS
 from activations import ACTIVATION_FUNCTIONS
 
 class Layer:
-    def __init__(self, n_inputs, n_neurons, weight_initialization, activation):
+    def __init__(self, n_inputs, n_neurons, weight_initialization, activation_function):
         self.n_inputs = n_inputs
         self.n_neurons = n_neurons
         self.weight_initialization = weight_initialization
-        self.activation_name = activation
+        self.activation_name = activation_function
 
         if self.activation_name not in ACTIVATION_FUNCTIONS:
             raise ValueError(f"Ativação deve ser uma das seguintes: {list(ACTIVATION_FUNCTIONS)}")
@@ -18,7 +18,7 @@ class Layer:
         if self.weight_initialization not in INITIALIZATIONS:
             raise ValueError(f"Inicializador de peso deve ser um dos listados a seguir: {list(INITIALIZATIONS)}")
 
-        self.weights, self.bias = INITIALIZATIONS[weight_initialization(self.n_inputs, self.n_neurons)]
+        self.weights, self.bias = INITIALIZATIONS[weight_initialization](self.n_inputs, self.n_neurons)
 
         self.inputs = None
         self.activation = None
@@ -81,13 +81,3 @@ class Layer:
         self.bias = self.bias - learning_rate * grad_bias
 
         return grad_input
-
-
-
-
-
-#Teste
-#l = Layer(3, 2, "random", "")
-#print(l.forward([1,2,3]))
-
-    
