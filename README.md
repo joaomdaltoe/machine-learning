@@ -17,8 +17,8 @@ O repositório também traz notebooks de experimentos que aplicam a biblioteca a
 
 | Notebook | Tarefa | Dataset |
 |---|---|---|
-| `notebooks/regressao.ipynb` | Regressão | *a definir* |
-| `notebooks/classification_problem.ipynb` | Classificação binária | Stroke Prediction (AVC) |
+| `notebooks/regressao_problem.ipynb` | Regressão | NVIDIA Stock price (YAHOO Finance) |
+| `notebooks/binary_classification_problem.ipynb` | Classificação binária | Stroke Prediction (AVC) |
 | `notebooks/multiclass_classification_problem.ipynb` | Classificação multiclasse | Spotify Tracks |
 
 
