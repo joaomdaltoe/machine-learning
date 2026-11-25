@@ -12,9 +12,9 @@ class MLP:
     
     """
 
-    def __init__(self, loss="mse", task="regression", epochs=100, learning_rate=0.01):
+    def __init__(self, loss="mse", task="regression", epochs=100, learning_rate=0.01, batch_size = None):
         if loss not in LOSS_FUNCTIONS:
-            raise ValueError(f"The chosen loss function must be one of these: {list(LOSS_FUNCTIONS)}")
+            raise ValueError(f"A função de perda escolhida deve ser uma dessas: {list(LOSS_FUNCTIONS)}")
         
         self.layers = []
         self.loss_function, self.loss_derivative = LOSS_FUNCTIONS[loss]
@@ -25,6 +25,9 @@ class MLP:
         self.task = task
         self.epochs = epochs
         self.learning_rate = learning_rate
+
+        #If batch_size = None, we do full batch. If batch_size = 1, we do stochastic. Else, it's mini-batch
+        self.batch_size = batch_size
 
     def add_layer(self, n_inputs, n_neurons, weight_initialization, activation_function):
         if len(self.layers) > 0 and n_inputs != self.layers[-1].n_neurons:
@@ -75,7 +78,8 @@ class MLP:
         return activation
 
     def fit(self, X, y):
-        """Train the MLP using the full training dataset in each epoch.
+        """Train the MLP using the full training dataset in each epoch OR using
+        mini-batches (should be enabled in the MLP creation).
 
         Parameters:
             X (np.ndarray): Input matrix of shape (n_samples, n_inputs).
@@ -88,16 +92,32 @@ class MLP:
         """
 
         X = np.asarray(X)
+        y = np.asarray(y)
 
         if X.ndim != 2:
             raise ValueError(f"Espera-se a matriz de entrada em 2D: (num_amostras, num_entradas)")
 
+        n_samples = X.shape[0]
+    
+        if self.batch_size is None:
+            batch_size = n_samples
+        else:
+            batch_size = min(self.batch_size, n_samples)
+
         loss_curve = []
         
         for _ in range(self.epochs):
-            outputs = self.feedforward(first_input=X)
-            loss = self.backpropagation(y_true=y, y_pred=outputs)
-            loss_curve.append(loss)
+            indexes = np.random.permutation(n_samples)
+            epoch_loss = 0
+
+            for start in range(0, n_samples, batch_size):
+                batch = indexes[start:start+batch_size]
+
+                outputs = self.feedforward(first_input=X[batch])
+                loss = self.backpropagation(y_true=y[batch], y_pred=outputs)
+                epoch_loss += loss * len(batch) # the last batch can be smaller than batch_size
+            
+            loss_curve.append(epoch_loss / n_samples)
 
         return loss_curve
 
