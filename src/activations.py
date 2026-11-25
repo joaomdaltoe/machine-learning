@@ -68,7 +68,8 @@ def softmax(z):
     """Apply softmax function to input vector"""
 
     z = np.asarray(z, dtype=float)
-    exp_z = np.exp(z)
+    z_shifted = z - np.max(z, axis=-1, keepdims=True)
+    exp_z = np.exp(z_shifted)
 
     return exp_z / np.sum(exp_z, axis=-1, keepdims=True)
 
@@ -112,5 +113,5 @@ ACTIVATION_FUNCTIONS = {
     "relu": (relu, relu_derivative), 
     "leaky_relu": (leaky_relu, leaky_relu_derivative),
     "softmax": (softmax, softmax_derivative),
-    "elu": (elu, elu_derivative) 
+    "elu": (elu, elu_derivative)
 }
