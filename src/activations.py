@@ -107,11 +107,24 @@ def elu_derivative(z, alpha = 1.0):
     return np.where(z > 0, 1.0, alpha * np.exp(z))
 
 
+def linear(z):
+    """Apply the identity function to the input."""
+
+    return np.asarray(z)
+
+
+def linear_derivative(z):
+    """Calculate linear derivative"""
+
+    return np.ones_like(z, dtype=float)
+
+
 ACTIVATION_FUNCTIONS = {
     "sigmoid": (sigmoid, sigmoid_derivative),
     "tanh": (tanh, tanh_derivative),
     "relu": (relu, relu_derivative), 
     "leaky_relu": (leaky_relu, leaky_relu_derivative),
     "softmax": (softmax, softmax_derivative),
-    "elu": (elu, elu_derivative)
+    "elu": (elu, elu_derivative),
+    "linear": (linear, linear_derivative)
 }
