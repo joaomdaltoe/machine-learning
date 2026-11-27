@@ -67,36 +67,7 @@ pip install -r requirements.txt
 ---
 
 ## Exemplo de Uso
-Deixamos abaixo um exemplo simples de utilização da biblioteca, para o problema do XOR:
-
-```python
-import numpy as np
-from MLP import MLP
-
-# Dados: 4 amostras, 2 atributos
-X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
-y = np.array([[0], [1], [1], [0]], dtype=float)
-
-#Criação da rede
-mlp = MLP(
-    loss="bce",
-    task="binary",
-    epochs=5000,
-    learning_rate=0.5,
-    batch_size=None, # None = lote completo
-)
-
-#Empilha as camadas desejadas:
-mlp.add_layer(2, 4, "xavier", "tanh")       # camada oculta
-mlp.add_layer(4, 1, "xavier", "sigmoid")    # camada de saída
-
-#Treinamento
-curva_loss = mlp.fit(X, y)
-
-#Previsões
-classes = mlp.predict(X)              # Array de respostas
-print(classes)                        # com a rede convergida, esperamos [0 1 1 0]
-```
+Deixamos na pasta tests/ um exemplo simples de utilização da biblioteca, para o problema do XOR. Ele demonstra desde a importação da biblioteca, até sua utilização, com as chamadas dos métodos da classe MLP pra instanciação da rede neural multicamadas, adição de camadas, treinamento, e predição da rede.
 
 ---
 
