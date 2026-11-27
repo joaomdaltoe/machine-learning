@@ -1,11 +1,14 @@
 import sys
 from pathlib import Path
 
+#Adicionando a raiz do projeot ao caminho do teste. Necessário pra identificação da lib
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
 import numpy as np
 import src
+
+np.random.seed(67)
 
 # Dados: 4 amostras, 2 atributos
 X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
