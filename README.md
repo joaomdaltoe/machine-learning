@@ -60,6 +60,7 @@ pip install -r requirements.txt
 │   ├── weight_initialization.py  # Métodos de inicialização de pesos e vieses
 │   └── activations.py            # Funções de ativação e suas derivadas
 ├── notebooks/                    # Experimentos
+├── tests/                        # Testes simples de validação da lib
 ├── data/                         # Conjuntos de dados utilizados
 └── requirements.txt              # Dependências
 ```
@@ -67,7 +68,7 @@ pip install -r requirements.txt
 ---
 
 ## Exemplo de Uso
-Deixamos na pasta tests/ um exemplo simples de utilização da biblioteca, para o problema do XOR. Ele demonstra desde a importação da biblioteca, até sua utilização, com as chamadas dos métodos da classe MLP pra instanciação da rede neural multicamadas, adição de camadas, treinamento, e predição da rede.
+Deixamos na pasta tests/ um exemplo simples de utilização da biblioteca, para o problema do XOR (XOR_test.py). Ele demonstra desde a importação da biblioteca, até sua utilização, com as chamadas dos métodos da classe MLP pra instanciação da rede neural multicamadas, adição de camadas, treinamento, e predição da rede.
 
 ---
 
