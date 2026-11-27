@@ -1,7 +1,7 @@
 import numpy as np
 
-from weight_initialization import INITIALIZATIONS
-from activations import ACTIVATION_FUNCTIONS
+from .weight_initialization import INITIALIZATIONS
+from .activations import ACTIVATION_FUNCTIONS
 
 class Layer:
     def __init__(self, n_inputs, n_neurons, weight_initialization, activation_function):

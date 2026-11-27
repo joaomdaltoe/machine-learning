@@ -1,7 +1,7 @@
 import numpy as np
 
-from layer import Layer
-from losses import LOSS_FUNCTIONS
+from .layer import Layer
+from .losses import LOSS_FUNCTIONS
 
 
 class MLP:
